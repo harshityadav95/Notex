@@ -119,15 +119,24 @@ for figure in distributed['figures']:
         path=ROOT/folder/'assets/distributed-systems'/figure['file']
         assert hashlib.sha256(path.read_bytes()).hexdigest()==figure['sha256']
 assert len(distributed['figures'])==85
+video_ids = set()
 for lesson in track['lessons']:
     content=(ROOT/'docs'/lesson['slug']/'index.html').read_text()
-    assert content.count('class="chapter-video"')==1
+    players = books.LESSON_PLAYER.findall(content)
+    if lesson['title'].startswith('Overview: '):
+        assert not players, lesson['slug']
+    else:
+        assert len(players) == 1 and 'id="lesson-video"' in players[0], lesson['slug']
+        video_id = re.search(r'src="https://www\.youtube-nocookie\.com/embed/([\w-]{11})"', players[0])
+        assert video_id and video_id[1] not in video_ids, lesson['slug']
+        video_ids.add(video_id[1])
     assert 'data-theme-toggle' in content
     assert not re.search('Understanding Distributed Systems|Roberto Vitillo',content,re.I)
     parser=Article();parser.feed(content)
     for image in parser.images:
         assert (ROOT/'docs'/lesson['slug']/unquote(image)).resolve().is_file(),image
-print('Passed: 6 distributed systems modules, 39 video placeholders, preserved chapter hashes, and 85 byte-identical original diagrams.')
+assert len(video_ids) == distributed['chapter_count']
+print(f'Passed: 6 distributed systems modules, {len(video_ids)} unique lesson videos, preserved chapter hashes, and 85 byte-identical original diagrams.')
 
 # Editorial navigation must match the website rather than PDF chapter numbering.
 for file in (ROOT/'docs/distributed-systems').rglob('index.html'):

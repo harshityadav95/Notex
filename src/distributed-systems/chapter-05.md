@@ -2,8 +2,6 @@
 
 ## Overview: Resiliency
 
-<section aria-label="Video for Overview: Resiliency" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Overview: Resiliency</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
-
 
 <p><em>“Anything that can go wrong will go wrong.”</em></p>
 <p>– Murphy’s law</p>
@@ -20,7 +18,7 @@
 
 ## Common failure causes
 
-<section aria-label="Video for Common failure causes" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Common failure causes</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Anatomy of a Meltdown: How Distributed Systems Fail | Part 24" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/5zEQLd70AnA" title="Anatomy of a Meltdown: How Distributed Systems Fail | Part 24" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=5zEQLd70AnA">Watch on YouTube ↗</a></section>
 
 <p>We say that a system has a <em>failure</em><sup><a aria-label="Reference 1" href="#reference-05.02-1">[1]</a></sup> when it no longer provides a service to its users that meets its specification. A failure is caused by a<em> fault</em>: a failure of an internal component or an external dependency the system depends on. Some faults can be tolerated and have no user-visible impact at all, while others lead to failures.</p>
 <p>To build fault-tolerant applications, we first need to have an idea of what can go wrong. In the next few sections, we will explore some of the most common root causes of failures. By the end of it, you will likely wonder how to tolerate all these different types of faults. The answers will follow in the next few chapters.</p>
@@ -101,7 +99,7 @@
 
 ## Redundancy
 
-<section aria-label="Video for Redundancy" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Redundancy</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Redundancy: Your First Line of Defense Against Failure | Part 25" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/F2XfsnEGAcA" title="Redundancy: Your First Line of Defense Against Failure | Part 25" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=F2XfsnEGAcA">Watch on YouTube ↗</a></section>
 
 <p>Redundancy, the replication of functionality or state, is arguably the first line of defense against failures. When functionality or state is replicated over multiple nodes and a node fails, the others can take over. Moreover, as discussed in <a href="study:distributed-systems/modules/04-scalability/">Scalability (module 4)</a>, replication is also a core pattern that enables our applications to scale out horizontally.</p>
 <p>Redundancy is the main reason why distributed applications can achieve better availability than single-node applications. But only some forms of redundancy actually improve availability. Marc Brooker lists four prerequisites<sup><a aria-label="Reference 1" href="#reference-05.03-1">[1]</a></sup>:</p>
@@ -131,7 +129,7 @@
 
 ## Fault isolation
 
-<section aria-label="Video for Fault isolation" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Fault isolation</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Fault Isolation: Stopping Failures From Spreading | Part 26" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/ZcqgdpRYt1k" title="Fault Isolation: Stopping Failures From Spreading | Part 26" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=ZcqgdpRYt1k">Watch on YouTube ↗</a></section>
 
 <p>So far, we have discussed how to address infrastructure faults with redundancy, but there are other kinds of failures that we can’t tolerate with redundancy alone because of their high degree of correlation.</p>
 <p>For example, suppose a specific user sends malformed requests (deliberately or not) that cause the servers handling them to crash because of a bug. Since the bug is in the code, it doesn’t matter how many DCs and regions our application is deployed to; if the user’s requests can land anywhere, they can affect all DCs and regions. Due to their nature, these requests are sometimes referred to as poison pills.</p>
@@ -170,7 +168,7 @@
 
 ## Downstream resiliency
 
-<section aria-label="Video for Downstream resiliency" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Downstream resiliency</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Downstream Resiliency: When Your Dependencies Fail You | Part 27" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/046Ubr3o7GM" title="Downstream Resiliency: When Your Dependencies Fail You | Part 27" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=046Ubr3o7GM">Watch on YouTube ↗</a></section>
 
 <p>Now that we have discussed how to reduce the impact of faults at the architectural level with redundancy and partitioning, we will dive into tactical resiliency patterns that stop faults from propagating from one component or service to another. In this lesson, we will discuss patterns that protect a service from failures of downstream dependencies.</p>
 <h3 id="section-27-1-timeout">Timeout</h3>
@@ -251,7 +249,7 @@ xhr.send(null);</code></pre>
 
 ## Upstream resiliency
 
-<section aria-label="Video for Upstream resiliency" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Upstream resiliency</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Upstream Resiliency: Protecting Yourself From Your Callers | Part 28" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/LuLhi2iGNXw" title="Upstream Resiliency: Protecting Yourself From Your Callers | Part 28" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=LuLhi2iGNXw">Watch on YouTube ↗</a></section>
 
 <p>The previous lesson discussed patterns that protect services against downstream failures, like failures to reach an external dependency. In this lesson, we will shift gears and discuss mechanisms to protect against upstream pressure.<sup><a aria-label="Reference 1" href="#reference-05.06-1">[1]</a></sup></p>
 <h3 id="section-28-1-load-shedding">Load shedding</h3>

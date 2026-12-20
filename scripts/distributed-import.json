@@ -557,11 +557,11 @@
   ],
   "sources": {
     "distributed-systems/chapter-01": "2364456f466603b7cc7689cbd5d7f5f7b0a1d3dfbafa123d1cadfc1b08f6b1da",
-    "distributed-systems/chapter-02": "18cfe4c94a0605e91e60bff631a4d79231043fa79937d8a13ebbe6684800efd5",
-    "distributed-systems/chapter-03": "697be4269d05ba35a99ed08eb5d79d3190ecd7b0ae05f10af677e8e76fb03f9e",
-    "distributed-systems/chapter-04": "05e5c61f637aef59f9f5cd7d79aa4ae350db8d019afff1b56c57f4726a0d028d",
-    "distributed-systems/chapter-05": "0d52bff93885ae8a2845771cb0f843ff05a92340d7776cc2828384cc34df9ded",
-    "distributed-systems/chapter-06": "56f36f1e48169af727c77fc730d07890f8873b51255f2b84eec1db4ad0810b93"
+    "distributed-systems/chapter-02": "8866c22645c1fb234671015683d23fdead38601fea9aa18cf2ca0cbaed247e5c",
+    "distributed-systems/chapter-03": "76212f70b2ed716cecaf7e0e65633af6a2a32bf39194e9d864745b39abb20286",
+    "distributed-systems/chapter-04": "9c19b6c6b9de8b63c4f7597bbfdc94a2276fe23b467532bbdf5536ed2d0d3beb",
+    "distributed-systems/chapter-05": "4e1cca22526f63dbc43bece46e3e0c613d84fe9f7a15e5c5afc7231ce4b4e321",
+    "distributed-systems/chapter-06": "b1cddfc383ea47bc90434c3b57b0c7e7a142dc6710892a1baadba06479765da6"
   },
   "editorial_revision": 2
 }

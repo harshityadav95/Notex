@@ -2,8 +2,6 @@
 
 ## Overview: Maintainability
 
-<section aria-label="Video for Overview: Maintainability" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Overview: Maintainability</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
-
 
 <p><em>“Everyone knows that debugging is twice as hard as writing</em> <em>a program in the first place.</em> <em>So if you’re as clever as you can</em> <em>be when you write it, how will you ever debug it?”</em></p>
 <p>– Brian Kernighan</p>
@@ -21,7 +19,7 @@
 
 ## Testing
 
-<section aria-label="Video for Testing" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Testing</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Testing Distributed Systems: Beyond Unit Tests | Part 29" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/tcxtU8sCL3I" title="Testing Distributed Systems: Beyond Unit Tests | Part 29" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=tcxtU8sCL3I">Watch on YouTube ↗</a></section>
 
 <p>The longer it takes to detect a bug, the more expensive it becomes to fix. A software test can verify that some part of the application works as intended, catching bugs early in the process. But the real benefit that comes from testing shows up only later when developers want to make changes to the existing implementation (e.g., bug fixes, refactorings, and new features) without breaking the expected behaviors. Tests also act as always up-to-date documentation and improve the quality of public interfaces since developers have to put themselves in the users’ shoes to test them effectively.</p>
 <p>Unfortunately, testing is not a silver bullet because it’s impossible to predict all the states a complex distributed application can get into. It only provides best-effort guarantees that the code being tested is correct and fault-tolerant. No matter how exhaustive the test coverage is, tests can only cover failures developers can imagine, not the kind of complex emergent behavior that manifests itself in production<sup><a aria-label="Reference 1" href="#reference-06.02-1">[1]</a></sup>.</p>
@@ -94,7 +92,7 @@
 
 ## Continuous delivery and deployment
 
-<section aria-label="Video for Continuous delivery and deployment" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Continuous delivery and deployment</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Continuous Delivery: Shipping Changes Without Fear | Part 30" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/JJIPODOmb8s" title="Continuous Delivery: Shipping Changes Without Fear | Part 30" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=JJIPODOmb8s">Watch on YouTube ↗</a></section>
 
 <p>Once a change and its newly introduced tests have been merged to a repository, it needs to be released to production. When releasing a change requires a manual process, it won’t happen frequently. This means that several changes, possibly over days or even weeks, end up being batched and released together, increasing the likelihood of the release failing. And when a release fails, it’s harder to pinpoint the breaking change<sup><a aria-label="Reference 1" href="#reference-06.03-1">[1]</a></sup>, slowing down the team. Also, the developer who initiated the release needs to keep an eye on it by monitoring dashboards and alerts to ensure that it’s working as expected or roll it back.</p>
 <p>Manual deployments are a terrible use of engineering time. The problem gets further exacerbated when there are many services. Eventually, the only way to release changes safely and efficiently is to automate the entire process. Once a change has been merged to a repository, it should automatically be rolled out to production safely. The developer is then free to context-switch to their next task rather than shepherding the deployment. The whole release process, including rollbacks, can be automated with a continuous delivery and deployment (CD) pipeline.</p>
@@ -148,7 +146,7 @@
 
 ## Monitoring
 
-<section aria-label="Video for Monitoring" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Monitoring</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Monitoring: Knowing Your System Is Healthy | Part 31" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/uJpp8saM1nA" title="Monitoring: Knowing Your System Is Healthy | Part 31" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=uJpp8saM1nA">Watch on YouTube ↗</a></section>
 
 <p>Monitoring is primarily used to detect failures that impact users in production and to trigger notifications (or alerts) to the human operators responsible for the system. Another important use case for monitoring is to provide a high-level overview of the system’s health via dashboards.</p>
 <p>In the early days, monitoring was used mostly to report whether a service was up, without much visibility of what was going on inside (black-box monitoring). In time, developers also started to instrument their applications to report whether specific features worked as expected (white-box monitoring). This was popularized with the introduction of statsd<sup><a aria-label="Reference 1" href="#reference-06.04-1">[1]</a></sup> by Etsy, which normalized collecting application-level measurements. While black-box monitoring is useful for detecting the symptoms of a failure, white-box monitoring can help identify the root cause.</p>
@@ -300,7 +298,7 @@
 
 ## Observability
 
-<section aria-label="Video for Observability" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Observability</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Observability: Logs, Metrics, and Traces | Part 32" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/IJh2PkdAH00" title="Observability: Logs, Metrics, and Traces | Part 32" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=IJh2PkdAH00">Watch on YouTube ↗</a></section>
 
 <p>A distributed system is never 100% healthy since, at any given time, there is always something failing. A whole range of failure modes can be tolerated, thanks to relaxed consistency models and resiliency mechanisms like rate limiting, retries, and circuit breakers. But, unfortunately, they also increase the system’s complexity. And with more complexity, it becomes increasingly harder to reason about the multitude of emergent behaviors the system might experience, which are impossible to predict up front.</p>
 <p>As discussed earlier, human operators are still a fundamental part of operating a service as there are things that can’t be automated, like debugging the root cause of a failure. When debugging, the operator makes a hypothesis and tries to validate it. For example, the operator might get suspicious after noticing that the variance of their service’s response time has increased slowly but steadily over the past weeks, indicating that some requests take much longer than others. After correlating the increase in variance with an increase in traffic, the operator hypothesizes that the service is getting closer to hitting a constraint, like a resource limit. But metrics and charts alone won’t help to validate this hypothesis.</p>
@@ -364,7 +362,7 @@
 
 ## Manageability
 
-<section aria-label="Video for Manageability" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Manageability</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Manageability: Operating Systems You Can’t Just Restart | Part 33" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/pKevsjLNpyA" title="Manageability: Operating Systems You Can’t Just Restart | Part 33" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=pKevsjLNpyA">Watch on YouTube ↗</a></section>
 
 <p>Operators use observability tools to understand the behavior of their application, but they also need a way to modify the behavior without code changes. One example of this is releasing a new version of an application to production, which we discussed earlier. Another example is changing the way an application behaves by modifying its configuration.</p>
 <p>An application generally depends on a variety of configuration settings. Some affect its behavior, like the maximum size of an internal cache, while others contain secrets, like credentials to access external data stores. Because settings vary by environment and can contain sensitive information, they should not be hardcoded.</p>
@@ -387,7 +385,7 @@
 
 ## Final words
 
-<section aria-label="Video for Final words" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Final words</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Final Words: The Distributed Systems Journey Ends | Part 34" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/8P3IaCkJqtw" title="Final Words: The Distributed Systems Journey Ends | Part 34" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=8P3IaCkJqtw">Watch on YouTube ↗</a></section>
 
 <p>Congratulations, you reached the end of this learning path! I hope you learned something you didn’t know before and perhaps even had a few “aha” moments. Although this is the end of this learning path, it’s just the beginning of your journey.</p>
 <p>The best way to continue your learning journey is to go out in the world and design, build and maintain large-scale systems. Some of the best-paid jobs in the industry involve building such systems, and there is no shortage of demand. The second-best way is by reading industry papers, which provide a wealth of knowledge about distributed systems that have stood the test of time. And after reading this module, these papers should be accessible to you.</p>
