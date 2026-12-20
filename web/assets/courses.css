@@ -5,3 +5,86 @@
 @media(max-width:600px){.course-header{height:62px;gap:12px;padding:0 16px}.course-header .wordmark{font-size:22px}.course-header .wordmark .badge{display:none}.course-header .dropdown>button{font-size:10px;max-width:172px;text-align:left}.course-header-overview,.course-library-link{display:none}.course-header .nav-actions{gap:7px}.course-header .menu-trigger{font-size:10px;padding:6px}.course-header-divider{height:20px}.course-page .reader-bar{top:62px}.course-page .reader-layout{display:block}.course-page .sidebar{top:102px;width:285px;height:calc(100dvh - 102px)}.course-page .reader-main{padding:32px 20px 55px}.course-hero{align-items:start;position:relative;min-height:190px}.course-hero>div{max-width:100%;padding-right:70px}.course-hero h1{font-size:31px;line-height:1.12}.course-hero .eyebrow{font-size:7px}.course-hero>div>p:not(.eyebrow){font-size:12px;line-height:1.6;margin-bottom:12px}.course-page .course-book{position:absolute;right:-10px;top:27px;width:85px}.course-stats{font-size:6px;display:block;line-height:2}.course-stats>span{padding:0 4px}.course-start{padding:15px;gap:14px;margin-bottom:24px}.course-start strong{font-size:12px}.curriculum-structure{padding:18px;margin-bottom:28px}.module-directory{grid-template-columns:1fr;gap:6px}.module-directory>a{padding:12px}.curriculum-toolbar{gap:12px}.course-page .curriculum-toolbar h2{flex:0 0 100%;margin-bottom:3px}.curriculum-toolbar button{font-size:10px;padding:5px 8px}.module-heading{position:relative;align-items:start;gap:11px;flex-wrap:wrap}.module-heading>div{flex:1}.module-count{margin-left:33px;flex-basis:100%;font-size:7px}.course-page .module-heading h2{font-size:23px}.lesson-row{padding:17px 0;grid-template-columns:30px minmax(0,1fr) 40px;gap:8px}.lesson-number{font-size:8px}.lesson-copy>strong{font-size:14px}.lesson-copy>span{font-size:12px}.lesson-meta{font-size:7px}.lesson-meta small{font-size:5px}.course-page .article-title{font-size:32px;letter-spacing:-1px}.course-page .article-actions{gap:14px}.course-page .prose{font-size:15px}.lesson-heading-meta{font-size:7px;line-height:1.8}.lesson-navigation{font-size:11px;gap:18px}.course-breadcrumb{font-size:10px}.course-page .prose pre{padding:16px;font-size:12px}.course-page .reader-bar button{font-size:10px}.course-page .article-title{overflow-wrap:anywhere}}
 .course-reading .article-meta,.course-practice .article-meta,.course-module .article-meta{display:none}.course-page .lesson-heading-meta{padding-bottom:4px}.course-module .prose .module-heading h2{font-size:20px}.course-page .course-breadcrumb{line-height:1.7}
 .course-reference .article-meta .eyebrow:after{content:' / COMPLETE NOTES'}
+
+/* Distributed systems reader and curriculum */
+.course-distributed-systems.course-reading .reader-main {
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 5vw, 72px) 72px;
+}
+.course-distributed-systems.course-reading .article-title {
+  margin-block: 14px;
+  font-size: clamp(32px, 4vw, 46px);
+}
+.course-distributed-systems.course-reading .lesson-heading-meta {
+  padding-block: 2px 8px;
+}
+.course-distributed-systems.course-reading .article-actions {
+  margin-bottom: 24px;
+  padding-block: 4px 14px;
+}
+.course-distributed-systems.course-reading .article-layout {
+  grid-template-columns: minmax(0, 68ch) minmax(120px, 1fr);
+  gap: 28px;
+}
+.course-distributed-systems.course-reading .prose {
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.course-distributed-systems.course-reading #lesson-video {
+  scroll-margin-top: 126px;
+  margin-block: 28px 36px;
+}
+.course-distributed-systems.course-overview .course-hero {
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+}
+.course-distributed-systems .module-directory > a {
+  grid-template-columns: 24px minmax(0, 1fr) 12px;
+  align-items: center;
+}
+.course-distributed-systems .course-icon {
+  display: none;
+}
+.course-distributed-systems .module-directory .course-icon,
+.course-distributed-systems .course-curriculum[data-layout="grid"] .course-icon {
+  display: block;
+  margin: 0;
+}
+.course-distributed-systems .course-curriculum[data-layout="grid"] .lesson-list {
+  gap: 14px;
+}
+.course-distributed-systems .course-curriculum[data-layout="grid"] .lesson-row {
+  gap: 8px;
+  min-height: 210px;
+  border-top: 3px solid #8876ad;
+}
+.course-distributed-systems .course-curriculum[data-layout="grid"] .course-icon {
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 9px;
+  background: #ece7f5;
+}
+[data-theme="dark"] .course-distributed-systems .course-icon {
+  filter: invert(.85);
+}
+[data-theme="dark"] .course-distributed-systems .course-curriculum[data-layout="grid"] .course-icon {
+  filter: none;
+}
+@media (max-width: 650px) {
+  .course-distributed-systems.course-overview .course-hero {
+    align-items: flex-start;
+  }
+  .course-distributed-systems.course-overview .course-book {
+    position: static;
+    width: 64px;
+    flex-basis: 64px;
+  }
+  .course-distributed-systems.course-overview .course-hero h1 {
+    font-size: clamp(25px, 7vw, 34px);
+  }
+}

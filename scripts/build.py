@@ -105,11 +105,21 @@ for p, derived_text in sources:
  header_intro=chapter_intro if slug in books.PAGES else ''
  if header_intro: chapter_intro=''
  content=books.display(slug,content,base)
+ video_link=''
+ if track and track['key']=='distributed-systems' and slug in books.PAGES and books.page_kind(slug) in ('reading','practice'):
+  player=re.search(r'<section\b[^>]*class="chapter-video"[^>]*>\s*<iframe\b.*?</section>',content,re.S)
+  if player:
+   content=content[:player.start()]+content[player.end():]
+   video=player[0].replace('<section ', '<section id="lesson-video" ', 1)
+   first_heading=re.search(r'<h[23]\b',content)
+   position=first_heading.start() if first_heading else len(content)
+   content=content[:position]+video+'\n'+content[position:]
+   video_link='<a class="tactile" href="#lesson-video">Jump to video</a>'
  if track and track['key'] in ('distributed-systems','system-design'):
   headings=re.findall(r'<h[34] id="([^"]+)">(.*?)</h[34]>',content,re.S)
   md.toc='<ul>'+''.join(f'<li><a href="#{esc(id)}">{label}</a></li>' for id,label in headings)+'</ul>' if headings else ''
  if books.page_kind(slug) in ('overview', 'module'): md.toc=''
- body=f'''<div class="reader-bar"><button class="tactile" data-sidebar aria-expanded="false">☰ Topics</button><a href="{base}">Notex</a><span>/</span><span>{esc(group[0])}</span><span>/</span><strong>{esc(title)}</strong></div><div class="reader-layout"><aside class="sidebar" aria-label="Topic navigation">{sidebar}</aside><main id="main-content" class="reader-main"><div class="article-meta"><span class="eyebrow">{esc(group[0])} / NOTES</span><span>{readtime} MIN READ</span></div>{header_intro}<h1 class="article-title"{heading_id}>{esc(title)}</h1><div class="article-actions"><button class="tactile" data-save="{esc(route(slug))}" aria-pressed="false">Save note</button>{edit_link}<span>Always free to read</span></div><div class="article-layout"><article class="prose">{chapter_intro}{content}{chapter_nav}</article><aside class="article-toc"><span class="eyebrow">ON THIS PAGE</span>{md.toc}</aside></div><div class="article-end"><span class="eyebrow">KEEP EXPLORING</span><h2>One note leads to another.</h2><a class="tactile" href="{base}library/">Back to the library →</a></div></main></div>'''
+ body=f'''<div class="reader-bar"><button class="tactile" data-sidebar aria-expanded="false">☰ Topics</button><a href="{base}">Notex</a><span>/</span><span>{esc(group[0])}</span><span>/</span><strong>{esc(title)}</strong></div><div class="reader-layout"><aside class="sidebar" aria-label="Topic navigation">{sidebar}</aside><main id="main-content" class="reader-main"><div class="article-meta"><span class="eyebrow">{esc(group[0])} / NOTES</span><span>{readtime} MIN READ</span></div>{header_intro}<h1 class="article-title"{heading_id}>{esc(title)}</h1><div class="article-actions"><button class="tactile" data-save="{esc(route(slug))}" aria-pressed="false">Save note</button>{edit_link}{video_link}<span>Always free to read</span></div><div class="article-layout"><article class="prose">{chapter_intro}{content}{chapter_nav}</article><aside class="article-toc"><span class="eyebrow">ON THIS PAGE</span>{md.toc}</aside></div><div class="article-end"><span class="eyebrow">KEEP EXPLORING</span><h2>One note leads to another.</h2><a class="tactile" href="{base}library/">Back to the library →</a></div></main></div>'''
  dest=OUT/slug/'index.html';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(shell(title,body,base,('reading course-page course-'+track['key']+' course-'+books.page_kind(slug)) if track else 'reading'))
 # Keep previously shared links working after editorial cleanup.
 for old_slug,new_slug in books.ALIASES.items():

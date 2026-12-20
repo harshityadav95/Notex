@@ -27,7 +27,7 @@ def clean(text):
     return text.replace('<!-- Skip to Content -->', '').strip()
 
 def excerpt(text):
-    text = re.sub(r'<section class="chapter-video".*?</section>', '', text, flags=re.S)
+    text = re.sub(r'<section\b[^>]*\bclass="chapter-video"[^>]*>.*?</section>', '', text, flags=re.S)
     text = re.sub(r'<div class="source-page"[^>]*></div>', '', text)
     text = re.sub(r'```.*?```', '', text, flags=re.S)
     paragraphs = [p for p in re.split(r'\n\s*\n', text) if p.strip() and not p.lstrip().startswith(('#','>','*Figure','**','-','|'))]
