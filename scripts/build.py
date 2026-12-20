@@ -107,13 +107,12 @@ for p, derived_text in sources:
  content=books.display(slug,content,base)
  video_link=''
  if track and track['key']=='distributed-systems' and slug in books.PAGES and books.page_kind(slug) in ('reading','practice'):
-  player=re.search(r'<section\b[^>]*class="chapter-video"[^>]*>\s*<iframe\b.*?</section>',content,re.S)
-  if player:
-   content=content[:player.start()]+content[player.end():]
-   video=player[0].replace('<section ', '<section id="lesson-video" ', 1)
-   first_heading=re.search(r'<h[23]\b',content)
-   position=first_heading.start() if first_heading else len(content)
-   content=content[:position]+video+'\n'+content[position:]
+  content, player_count=books.LESSON_PLAYER.subn(
+   lambda player: player[0].replace('<section ', '<section id="lesson-video" ', 1),
+   content,
+   count=1,
+  )
+  if player_count:
    video_link='<a class="tactile" href="#lesson-video">Jump to video</a>'
  if track and track['key'] in ('distributed-systems','system-design'):
   headings=re.findall(r'<h[34] id="([^"]+)">(.*?)</h[34]>',content,re.S)

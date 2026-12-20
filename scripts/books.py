@@ -7,6 +7,11 @@ from urllib.parse import quote
 import curriculum
 import study_notes
 
+LESSON_PLAYER = re.compile(
+    r'<section\b[^>]*class="chapter-video"[^>]*>\s*<iframe\b.*?</section>',
+    re.S,
+)
+
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = json.loads(Path(__file__).with_name('book-import.json').read_text())
 SERIES = MANIFEST['series'] + [json.loads(Path(__file__).with_name(name).read_text()) for name in ('distributed-import.json','system-design-import.json')]
@@ -105,11 +110,15 @@ def overview(slug,base):
     structure=''.join(f'<a href="#module-{m["number"]:02}">{course_icon(base, DISTRIBUTED_MODULE_ICONS[m["number"]-1]) if distributed else f'<span>{m["number"]:02}</span>'}<strong>{e(m["title"])}</strong><small>{len(m["lessons"])} LESSONS</small><b aria-hidden="true">→</b></a>' for m in track['modules'])
     panels=''.join(module_panel(track,m,base) for m in track['modules'])
 
+    featured_video = ''
     videos = ''
     if distributed:
+        player = LESSON_PLAYER.search(first['text'])
+        if player:
+            featured_video = player[0]
         next_video = url(base, 'distributed-systems/lessons/03-02-system-models')
         videos = f'<section class="course-start" aria-label="Video series progress"><div><strong>Video series</strong><span>8 videos available · approximately 34 planned</span></div><a class="tactile" href="{next_video}">Continue with lesson 03.02 →</a></section>'
-    return f'''<section class="course-hero"><div><p class="eyebrow">OPEN LEARNING PATH / {e(track['key'].upper().replace('-', ' '))}</p><h1>{e(track['headline'])}</h1><p>{e(track['description'])}</p><span class="course-stats">{len(track['modules'])} MODULES <span>·</span> {len(track['lessons'])} LESSONS <span>·</span> FREE TO READ</span></div><img class="course-book" src="{base}assets/books/{track['key']}-notebook.webp" alt="{e(track['title'])} textured notebook cover" width="1254" height="1254"></section><div class="course-start"><div><strong>A little progress, one lesson at a time.</strong><span data-course-resume-label="{track['key']}">Your progress stays in this browser.</span></div><a class="tactile" href="{url(base,first['slug'])}" data-course-resume="{track['key']}">Start learning →</a></div>{videos}<section class="curriculum-structure" aria-labelledby="curriculum-structure"><h2 class="eyebrow" id="curriculum-structure">CURRICULUM STRUCTURE</h2><nav class="module-directory" aria-label="Module directory">{structure}</nav></section><div class="curriculum-toolbar"><h2>Full curriculum</h2><div role="group" aria-label="Filter lessons"><button class="active" data-lesson-filter="all" aria-pressed="true">All lessons</button><button data-lesson-filter="reading" aria-pressed="false">Reading</button><button data-lesson-filter="practice" aria-pressed="false">Practice</button></div><div role="group" aria-label="Curriculum layout">{switches}</div></div><div class="course-curriculum" data-layout="{layout}">{panels}<p class="course-empty" hidden>No practice lessons in this collection. Choose Reading to explore the curriculum.</p></div>'''
+    return f'''<section class="course-hero"><div><p class="eyebrow">OPEN LEARNING PATH / {e(track['key'].upper().replace('-', ' '))}</p><h1>{e(track['headline'])}</h1><p>{e(track['description'])}</p><span class="course-stats">{len(track['modules'])} MODULES <span>·</span> {len(track['lessons'])} LESSONS <span>·</span> FREE TO READ</span></div><img class="course-book" src="{base}assets/books/{track['key']}-notebook.webp" alt="{e(track['title'])} textured notebook cover" width="1254" height="1254"></section>{featured_video}<div class="course-start"><div><strong>A little progress, one lesson at a time.</strong><span data-course-resume-label="{track['key']}">Your progress stays in this browser.</span></div><a class="tactile" href="{url(base,first['slug'])}" data-course-resume="{track['key']}">Start learning →</a></div>{videos}<section class="curriculum-structure" aria-labelledby="curriculum-structure"><h2 class="eyebrow" id="curriculum-structure">CURRICULUM STRUCTURE</h2><nav class="module-directory" aria-label="Module directory">{structure}</nav></section><div class="curriculum-toolbar"><h2>Full curriculum</h2><div role="group" aria-label="Filter lessons"><button class="active" data-lesson-filter="all" aria-pressed="true">All lessons</button><button data-lesson-filter="reading" aria-pressed="false">Reading</button><button data-lesson-filter="practice" aria-pressed="false">Practice</button></div><div role="group" aria-label="Curriculum layout">{switches}</div></div><div class="course-curriculum" data-layout="{layout}">{panels}<p class="course-empty" hidden>No practice lessons in this collection. Choose Reading to explore the curriculum.</p></div>'''
 
 def display(slug, content, base):
     if page_kind(slug)=='overview':return overview(slug,base)

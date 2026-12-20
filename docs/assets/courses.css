@@ -35,13 +35,16 @@
 }
 .course-distributed-systems.course-reading #lesson-video {
   scroll-margin-top: 126px;
-  margin-block: 28px 36px;
+  margin-block: 0 36px;
 }
 .course-distributed-systems.course-overview .course-hero {
   padding: clamp(20px, 4vw, 36px);
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--paper);
+}
+.course-distributed-systems.course-overview .chapter-video {
+  max-width: 720px;
 }
 .course-distributed-systems .module-directory > a {
   grid-template-columns: 24px minmax(0, 1fr) 12px;
