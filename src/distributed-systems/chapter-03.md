@@ -2,7 +2,7 @@
 
 ## Overview: Coordination
 
-<section aria-label="Video for Overview: Coordination" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Overview: Coordination</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Dead or Just Slow? The Impossible Art of Failure Detection | Part 7" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/Lehqh0Ghxxk" title="Dead or Just Slow? The Impossible Art of Failure Detection | Part 7" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=Lehqh0Ghxxk">Watch on YouTube ↗</a></section>
 
 
 <p><em>“Here</em> <em>is</em> <em>a</em> <em>Raft</em> <em>joke.</em> <em>It</em> <em>is</em> <em>really</em> <em>a</em> <em>Paxos</em> <em>joke,</em> <em>but</em> <em>easier</em> <em>to</em> <em>follow.”</em></p>
@@ -22,7 +22,7 @@
 
 ## System models
 
-<section aria-label="Video for System models" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>System models</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Time is a Lie: Physical vs. Logical Clocks in Distributed Systems | Part 8" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/ZgTb6FPRtpc" title="Time is a Lie: Physical vs. Logical Clocks in Distributed Systems | Part 8" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=ZgTb6FPRtpc">Watch on YouTube ↗</a></section>
 
 <p>To reason about distributed systems, we need to define precisely what can and can’t happen. A<em> system model</em> encodes expectations about the behavior of processes, communication links, and timing; think of it as a set of assumptions that allow us to reason about distributed systems by ignoring the complexity of the actual technologies used to implement them.</p>
 <p>For example, these are some common models for communication links:</p>
@@ -49,7 +49,7 @@
 
 ## Failure detection
 
-<section aria-label="Video for Failure detection" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Failure detection</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Why Certificates are the #1 Cause of Outages: Understanding Secure Links (Part 3)" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/fUnrfOMNzhc" title="Why Certificates are the #1 Cause of Outages: Understanding Secure Links (Part 3)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=fUnrfOMNzhc">Watch on YouTube ↗</a></section>
 
 <p>Several things can go wrong when a client sends a request to a server. In the best case, the client sends a request and receives a response. But what if no response comes back after some time? In that case, it’s impossible to tell whether the server is just very slow, it crashed, or a message couldn’t be delivered because of a network issue (see Figure 7.1).</p>
 <p>In the worst case, the client will wait forever for a response that will never arrive. The best it can do is make an educated guess, after some time has passed, on whether the server is unavailable. The client can configure a timeout to trigger if it hasn’t received a response from the server after a certain amount of time. If and when the timeout triggers, the client considers the server unavailable and either throws an error or retries the request.</p>
@@ -64,7 +64,7 @@
 
 ## Time
 
-<section aria-label="Video for Time" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Time</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: DNS Discovery: How the “Phonebook of the Internet” Actually Works (Part 4)" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/bFyzAtClmJg" title="DNS Discovery: How the “Phonebook of the Internet” Actually Works (Part 4)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=bFyzAtClmJg">Watch on YouTube ↗</a></section>
 
 <p>Time is an essential concept in any software application; even more so in distributed ones. We have seen it play a crucial role in the network stack (e.g., DNS record TTL) and failure detection (timeouts). Another important use of it is for ordering events.</p>
 <p>The flow of execution of a single-threaded application is simple to understand because every operation executes sequentially in time, one after the other. But in a distributed system, there is no shared global clock that all processes agree on that can be used to order operations. And, to make matters worse, processes can run concurrently.</p>
@@ -119,7 +119,7 @@
 
 ## Leader election
 
-<section aria-label="Video for Leader election" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Leader election</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Why Your API Needs Idempotency Keys (Or You’ll Double-Charge Your Users) (Part 5)" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/NkY6_KFVWc0" title="Why Your API Needs Idempotency Keys (Or You’ll Double-Charge Your Users) (Part 5)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=NkY6_KFVWc0">Watch on YouTube ↗</a></section>
 
 <p>There are times when a single process in the system needs to have special powers, like accessing a shared resource or assigning work to others. To grant a process these powers, the system needs to elect a <em>leader</em> among a set of <em>candidate</em> <em>processes</em>, which remains in charge until it relinquishes its role or becomes otherwise unavailable. When that happens, the remaining processes can elect a new leader among themselves.</p>
 <p>A leader election algorithm needs to guarantee that there is at most one leader at any given time and that an election eventually completes even in the presence of failures. These two properties are also referred to as<em> safety</em> and<em> liveness</em>, respectively, and they are general properties of distributed algorithms. Informally, safety guarantees that nothing bad happens and liveness that something good eventually does happen. In this lesson, we will explore how a specific algorithm, the <em>Raft</em> leader election algorithm, guarantees these properties.</p>
@@ -170,7 +170,7 @@
 
 ## Replication
 
-<section aria-label="Video for Replication" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Replication</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: The Game of Assumptions: Understanding System Models (Part 6)" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/Bp2zmMpDQXo" title="The Game of Assumptions: Understanding System Models (Part 6)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=Bp2zmMpDQXo">Watch on YouTube ↗</a></section>
 
 <p>Data replication is a fundamental building block of distributed systems. One reason for replicating data is to increase availability. If some data is stored exclusively on a single process, and that process goes down, the data won’t be accessible anymore. However, if the data is replicated, clients can seamlessly switch to a copy. Another reason for replication is to increase scalability and performance; the more replicas there are, the more clients can access the data concurrently.</p>
 <p>Implementing replication is challenging because it requires keeping replicas consistent with one another even in the face of failures. In this lesson, we will explore Raft’s replication algorithm<sup><a aria-label="Reference 1" href="#reference-03.06-1">[1]</a></sup>, a replication protocol that provides the strongest consistency guarantee possible — the guarantee that to the clients, the data appears to be stored on a single process, even if it’s actually replicated. Arguably, the most popular protocol that offers this guarantee is Paxos<sup><a aria-label="Reference 2" href="#reference-03.06-2">[2]</a></sup>, but we will discuss Raft as it’s more understandable.</p>
@@ -315,7 +315,7 @@
 
 ## Coordination avoidance
 
-<section aria-label="Video for Coordination avoidance" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Coordination avoidance</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Dead or Just Slow? The Impossible Art of Failure Detection (Part 7)" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/Lehqh0Ghxxk" title="Dead or Just Slow? The Impossible Art of Failure Detection (Part 7)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=Lehqh0Ghxxk">Watch on YouTube ↗</a></section>
 
 <p>Another way of looking at state machine replication is as a system that requires two main ingredients:</p>
 <ul><li>a<em> broadcast protocol</em> that guarantees every replica receives the same updates in the same order even in the presence of faults (aka<em> fault-tolerant total order broadcast</em>),</li><li>and a deterministic function that handles updates on each replica.</li></ul>
@@ -449,7 +449,7 @@
 
 ## Transactions
 
-<section aria-label="Video for Transactions" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Transactions</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Time is a Lie: Physical vs. Logical Clocks in Distributed Systems (Part 8)" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/ZgTb6FPRtpc" title="Time is a Lie: Physical vs. Logical Clocks in Distributed Systems (Part 8)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=ZgTb6FPRtpc">Watch on YouTube ↗</a></section>
 
 <p>Transactions<sup><a aria-label="Reference 1" href="#reference-03.08-1">[1]</a></sup> provide the illusion that either all the operations within a group complete successfully or none of them do, as if the group were a single atomic operation. If you have used a relational database such as MySQL or PostgreSQL in the past, you should be familiar with the concept.</p>
 <p>If your application exclusively updates data within a single relational database, then bundling some changes into a transaction is straightforward. On the other hand, if your system needs to atomically update data that resides in multiple data stores, the operations need to be wrapped into a<em> distributed</em> transaction, which is a lot more challenging to implement. This is a fairly common scenario in microservice architectures where a service needs to interact with other services to handle a request, and each service has its own separate data store. In this lesson, we explore various solutions to this problem.</p>

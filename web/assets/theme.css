@@ -15,3 +15,4 @@
 :is(.course-distributed-systems,.course-system-design) .display-equation{padding:20px 24px;background:var(--paper);border:1px solid var(--line);border-radius:8px;font-family:Departure,monospace;text-align:center;font-size:14px}.module-references .lesson-references{margin-top:22px;padding-top:12px;border-top:0}
 
 .home .cover-system-design{background:url(books/system-design-notebook.webp) center/contain no-repeat;transform:none;filter:none}
+.chapter-video:has(iframe){display:block;min-height:0;padding:12px;background:var(--paper)}.chapter-video:has(iframe):after{display:none}.chapter-video:has(iframe) iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:7px;background:#111}.chapter-video:has(iframe)>a{display:inline-block;margin:12px 4px 2px;font-size:12px}

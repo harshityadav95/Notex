@@ -2,7 +2,7 @@
 
 ## Introduction
 
-<section aria-label="Video for Introduction" class="chapter-video"><span aria-hidden="true" class="video-play">▷</span><div><span class="eyebrow">LESSON VIDEO</span><strong>Introduction</strong><p>Video coming soon. Start with the reading below.</p></div><span class="video-coming">COMING SOON</span></section>
+<section aria-label="Video: Distributed Systems Explained: The Fundamentals (Part 1)" class="chapter-video"><iframe src="https://www.youtube-nocookie.com/embed/oSkTPzOGMuw" title="Distributed Systems Explained: The Fundamentals (Part 1)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=oSkTPzOGMuw">Watch on YouTube ↗</a></section>
 
 <p><em>“A</em> <em>distributed</em> <em>system</em> <em>is</em> <em>one</em> <em>in</em> <em>which</em> <em>the</em> <em>failure</em> <em>of</em> <em>a</em> <em>com</em><em>puter</em> <em>you</em> <em>didn’t</em> <em>even</em> <em>know</em> <em>existed</em> <em>can</em> <em>render</em> <em>your</em> <em>own</em> <em>computer unusable.”</em></p>
 <p>– Leslie Lamport</p>
