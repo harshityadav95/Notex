@@ -37,6 +37,54 @@
   scroll-margin-top: 126px;
   margin-block: 0 36px;
 }
+.course-reliable-links .reader-main {
+  --reading-measure: 68ch;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.course-reliable-links .reader-main > :is(.lesson-header, .article-end) {
+  max-width: var(--reading-measure);
+}
+.course-reliable-links .reader-main .article-title {
+  font-size: clamp(30px, 3.5vw, 40px);
+  line-height: 1.18;
+}
+.course-reliable-links .reader-main .article-layout {
+  grid-template-columns: minmax(0, var(--reading-measure)) minmax(120px, 1fr);
+}
+.course-reliable-links .reader-main .prose {
+  max-width: var(--reading-measure);
+  font-size: 16px;
+  line-height: 1.75;
+}
+.course-reliable-links .reader-main .prose p {
+  line-height: 1.75;
+}
+.course-reliable-links .prose h2[id] {
+  font-size: 24px;
+  scroll-margin-top: 124px;
+}
+.course-reliable-links .reader-main #lesson-video {
+  margin-block: 0 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.course-reliable-links .lesson-footer {
+  margin-block-start: 32px;
+  border-block-start: 1px solid var(--line);
+}
+@media (max-width: 1200px) {
+  .course-reliable-links .reader-main > :is(.lesson-header, .article-layout, .article-end) {
+    max-width: var(--reading-measure);
+    margin-inline: auto;
+  }
+}
+@media (max-width: 600px) {
+  .course-distributed-systems.course-reliable-links .reader-main {
+    padding-inline: 16px;
+  }
+}
 .course-distributed-systems.course-overview .course-hero {
   padding: clamp(20px, 4vw, 36px);
   border: 1px solid var(--line);

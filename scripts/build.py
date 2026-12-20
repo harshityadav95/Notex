@@ -105,6 +105,10 @@ for p, derived_text in sources:
  header_intro=chapter_intro if slug in books.PAGES else ''
  if header_intro: chapter_intro=''
  content=books.display(slug,content,base)
+ reliable_links=slug=='distributed-systems/lessons/02-02-reliable-links'
+ if reliable_links:
+  content=re.sub(r'<h3 (id="section-2-[1-5]-[^"]+")>(.*?)</h3>', r'<h2 \1>\2</h2>', content, flags=re.S)
+  chapter_nav=f'<div class="lesson-footer">{chapter_nav}</div>'
  video_link=''
  if track and track['key']=='distributed-systems' and slug in books.PAGES and books.page_kind(slug) in ('reading','practice'):
   content, player_count=books.LESSON_PLAYER.subn(
@@ -115,11 +119,18 @@ for p, derived_text in sources:
   if player_count:
    video_link='<a class="tactile" href="#lesson-video">Jump to video</a>'
  if track and track['key'] in ('distributed-systems','system-design'):
-  headings=re.findall(r'<h[34] id="([^"]+)">(.*?)</h[34]>',content,re.S)
+  heading_levels='234' if reliable_links else '34'
+  headings=re.findall(rf'<h[{heading_levels}] id="([^"]+)">(.*?)</h[{heading_levels}]>',content,re.S)
   md.toc='<ul>'+''.join(f'<li><a href="#{esc(id)}">{label}</a></li>' for id,label in headings)+'</ul>' if headings else ''
  if books.page_kind(slug) in ('overview', 'module'): md.toc=''
- body=f'''<div class="reader-bar"><button class="tactile" data-sidebar aria-expanded="false">☰ Topics</button><a href="{base}">Notex</a><span>/</span><span>{esc(group[0])}</span><span>/</span><strong>{esc(title)}</strong></div><div class="reader-layout"><aside class="sidebar" aria-label="Topic navigation">{sidebar}</aside><main id="main-content" class="reader-main"><div class="article-meta"><span class="eyebrow">{esc(group[0])} / NOTES</span><span>{readtime} MIN READ</span></div>{header_intro}<h1 class="article-title"{heading_id}>{esc(title)}</h1><div class="article-actions"><button class="tactile" data-save="{esc(route(slug))}" aria-pressed="false">Save note</button>{edit_link}{video_link}<span>Always free to read</span></div><div class="article-layout"><article class="prose">{chapter_intro}{content}{chapter_nav}</article><aside class="article-toc"><span class="eyebrow">ON THIS PAGE</span>{md.toc}</aside></div><div class="article-end"><span class="eyebrow">KEEP EXPLORING</span><h2>One note leads to another.</h2><a class="tactile" href="{base}library/">Back to the library →</a></div></main></div>'''
- dest=OUT/slug/'index.html';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(shell(title,body,base,('reading course-page course-'+track['key']+' course-'+books.page_kind(slug)) if track else 'reading'))
+ article_header=f'''{header_intro}<h1 class="article-title"{heading_id}>{esc(title)}</h1><div class="article-actions"><button class="tactile" data-save="{esc(route(slug))}" aria-pressed="false">Save note</button>{edit_link}{video_link}<span>Always free to read</span></div>'''
+ if reliable_links:
+  article_header=f'<header class="lesson-header">{article_header}</header>'
+ body=f'''<div class="reader-bar"><button class="tactile" data-sidebar aria-expanded="false">☰ Topics</button><a href="{base}">Notex</a><span>/</span><span>{esc(group[0])}</span><span>/</span><strong>{esc(title)}</strong></div><div class="reader-layout"><aside class="sidebar" aria-label="Topic navigation">{sidebar}</aside><main id="main-content" class="reader-main"><div class="article-meta"><span class="eyebrow">{esc(group[0])} / NOTES</span><span>{readtime} MIN READ</span></div>{article_header}<div class="article-layout"><article class="prose">{chapter_intro}{content}{chapter_nav}</article><aside class="article-toc"><span class="eyebrow">ON THIS PAGE</span>{md.toc}</aside></div><div class="article-end"><span class="eyebrow">KEEP EXPLORING</span><h2>One note leads to another.</h2><a class="tactile" href="{base}library/">Back to the library →</a></div></main></div>'''
+ page_class=f'reading course-page course-{track["key"]} course-{books.page_kind(slug)}' if track else 'reading'
+ if reliable_links:
+  page_class+=' course-reliable-links'
+ dest=OUT/slug/'index.html';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(shell(title,body,base,page_class))
 # Keep previously shared links working after editorial cleanup.
 for old_slug,new_slug in books.ALIASES.items():
  import posixpath
